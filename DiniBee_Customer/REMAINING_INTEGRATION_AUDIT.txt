@@ -1,0 +1,16 @@
+lib/screens/takeaway_screens.dart:545:                        '10% OFF above ₹299  |  Use code: TAKE10',
+lib/screens/takeaway_screens.dart:592:                      title: 'Classic Veg Burger',
+lib/screens/takeaway_screens.dart:599:                          name: 'Classic Veg Burger',
+lib/screens/takeaway_screens.dart:608:                      title: 'Crispy Chicken Burger',
+lib/screens/takeaway_screens.dart:614:                          name: 'Crispy Chicken Burger',
+lib/screens/takeaway_screens.dart:689:                          title: 'Classic Veg Burger',
+lib/screens/takeaway_screens.dart:697:                              name: 'Classic Veg Burger',
+lib/screens/takeaway_screens.dart:706:                          title: 'Aloo Tikki Burger',
+lib/screens/takeaway_screens.dart:714:                              name: 'Aloo Tikki Burger',
+lib/screens/takeaway_screens.dart:723:                          title: 'Crispy Chicken Burger',
+lib/screens/takeaway_screens.dart:731:                              name: 'Crispy Chicken Burger',
+lib/screens/bookings_screens.dart:2009:    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+lib/screens/customer_support_screens.dart:563:    Future.delayed(const Duration(milliseconds: 100), () {
+lib/screens/customer_support_screens.dart:584:    Future.delayed(const Duration(milliseconds: 100), () {
+lib/features/loyalty/provider/loyalty_provider.dart:160:  // Conceptual Spring Boot API Integrations
+lib/features/loyalty/provider/loyalty_provider.dart:172:    // Simulate backend response & award 10 points

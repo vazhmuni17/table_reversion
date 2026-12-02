@@ -1,0 +1,44 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Restaurant Partner (Edge - HTML Renderer)",
+      "cwd": "DiniBee_Restaurant_Partner_v74_Settings_White_Background_Fix",
+      "request": "launch",
+      "type": "dart",
+      "program": "DiniBee_Restaurant_Partner_v74_Settings_White_Background_Fix/lib/main.dart",
+      "args": [
+        "-d",
+        "edge",
+        "--web-renderer",
+        "html"
+      ]
+    },
+    {
+      "name": "Customer App (Edge - HTML Renderer)",
+      "cwd": "DiniBee_Customer_v73_Compilation_Fixes",
+      "request": "launch",
+      "type": "dart",
+      "program": "DiniBee_Customer_v73_Compilation_Fixes/lib/main.dart",
+      "args": [
+        "-d",
+        "edge",
+        "--web-renderer",
+        "html"
+      ]
+    },
+    {
+      "name": "Admin Portal (Edge - HTML Renderer)",
+      "cwd": "DiniBee_Admin_v37_Onboarding_Three_Button_Overlap_Fix",
+      "request": "launch",
+      "type": "dart",
+      "program": "DiniBee_Admin_v37_Onboarding_Three_Button_Overlap_Fix/lib/main.dart",
+      "args": [
+        "-d",
+        "edge",
+        "--web-renderer",
+        "html"
+      ]
+    }
+  ]
+}

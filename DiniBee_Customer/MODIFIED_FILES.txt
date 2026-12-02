@@ -1,0 +1,22 @@
+lib/core/api_client.dart
+lib/data/repositories/auth_repository.dart
+lib/data/repositories/reservation_repository.dart
+lib/data/repositories/discovery_repository.dart
+lib/data/repositories/menu_repository.dart
+lib/data/repositories/takeaway_repository.dart
+lib/screens/bookings_screens.dart
+lib/screens/profile_screen.dart
+lib/screens/auth_screens.dart
+lib/screens/booking_flow_screens.dart
+lib/screens/group_booking_screens.dart
+lib/data/group_booking_state.dart
+lib/features/loyalty/provider/loyalty_provider.dart
+USER_APP_BACKEND_INTEGRATION_REPORT.md
+BACKEND_ENDPOINT_MAP.md
+REMAINING_INTEGRATION_AUDIT.txt
+
+Live seat backend cleanup:
+- lib/screens/restaurant_detail_screen.dart
+- lib/data/repositories/seat_availability_repository.dart (new)
+- lib/data/repositories/discovery_repository.dart
+- LIVE_SEAT_BACKEND_FIX.md (new)

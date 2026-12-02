@@ -1,0 +1,3521 @@
+--- a/lib/features/onboarding/data/owner_onboarding_api.dart
++++ b/lib/features/onboarding/data/owner_onboarding_api.dart
+@@ -1,582 +1,623 @@
+-import 'package:dio/dio.dart';
+-
+-class OwnerOnboardingApi {
+-  OwnerOnboardingApi({
+-    required Dio dio,
+-    required String baseUrl,
+-  })  : _dio = dio,
+-        _baseUrl = baseUrl.replaceAll(RegExp(r'/$'), '');
+-
+-  final Dio _dio;
+-  final String _baseUrl;
+-
+-  // ============================================================
+-  // HEADERS
+-  // ============================================================
+-
+-  Options _options(String token) {
+-    return Options(
+-      headers: <String, dynamic>{
+-        'Authorization': 'Bearer $token',
+-        'Content-Type': 'application/json',
+-        'Accept': 'application/json',
+-      },
+-    );
+-  }
+-
+-  // ============================================================
+-  // STEP 1 - CREATE RESTAURANT
+-  // POST /api/v1/owner/restaurants
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> createRestaurant(
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.post<dynamic>(
+-        '$_baseUrl/owner/restaurants',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to create restaurant.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 1 - SAVE RESTAURANT DETAILS
+-  // PUT /api/v1/owner/restaurants/{restaurantId}
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveDetails(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save restaurant details.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 2 - LOCATION
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveLocation(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/location',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save restaurant location.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 3 - BUSINESS INFORMATION
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveBusinessInfo(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/business-info',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save business information.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 4 - OPERATING HOURS
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveOperatingHours(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/operating-hours',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save operating hours.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // SERVICES
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveServices(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/services',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save restaurant services.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 5 - TABLE SETUP
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveTableSetup(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/table-setup',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save table setup.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 6 - RESERVATION SETTINGS
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveReservationSettings(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/reservation-settings',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save reservation settings.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 7 - TAKEAWAY SETTINGS
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveTakeawaySettings(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/takeaway-settings',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save takeaway settings.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // DINITICKET SETTINGS
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveDiniTicketSettings(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/diniticket-settings',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save DiniTicket settings.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 8 - MENU SETUP
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveMenuSetup(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/menu-setup',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save menu setup.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 9 - SETTLEMENT / PAYMENT DETAILS
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveSettlementProfile(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/settlement-profile',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save settlement profile.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 10 - POLICIES
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> savePolicies(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/policies',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save restaurant policies.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // STEP 11 - TEAM ACCESS
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> saveTeamAccess(
+-    dynamic restaurantId,
+-    Map<String, dynamic> body, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.put<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/team-access',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to save team access.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // FINAL STEP - SUBMIT FOR ADMIN VERIFICATION
+-  // POST /api/v1/owner/restaurants/{restaurantId}/submit
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> submitRestaurant(
+-    dynamic restaurantId, {
+-    required String token,
+-    int? version,
+-  }) async {
+-    try {
+-      final Map<String, dynamic> body = <String, dynamic>{};
+-
+-      if (version != null) {
+-        body['version'] = version;
+-      }
+-
+-      final response = await _dio.post<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId/submit',
+-        data: body,
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage:
+-            'Unable to submit restaurant for verification.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // GET OWNER RESTAURANT
+-  // Useful when restoring onboarding after app restart.
+-  // ============================================================
+-
+-  Future<Map<String, dynamic>> getRestaurant(
+-    dynamic restaurantId, {
+-    required String token,
+-  }) async {
+-    try {
+-      final response = await _dio.get<dynamic>(
+-        '$_baseUrl/owner/restaurants/$restaurantId',
+-        options: _options(token),
+-      );
+-
+-      return _responseToMap(response);
+-    } on DioException catch (e) {
+-      throw _handleDioException(
+-        e,
+-        defaultMessage: 'Unable to load restaurant.',
+-      );
+-    }
+-  }
+-
+-  // ============================================================
+-  // RESPONSE CONVERTER
+-  // ============================================================
+-
+-  Map<String, dynamic> _responseToMap(
+-    Response<dynamic> response,
+-  ) {
+-    final dynamic raw = response.data;
+-
+-    if (raw == null) {
+-      return <String, dynamic>{};
+-    }
+-
+-    if (raw is Map<String, dynamic>) {
+-      // Some Spring Boot APIs use:
+-      //
+-      // {
+-      //   "success": true,
+-      //   "data": {...}
+-      // }
+-      //
+-      // Unwrap data automatically when present.
+-
+-      final dynamic data = raw['data'];
+-
+-      if (data is Map) {
+-        return Map<String, dynamic>.from(data);
+-      }
+-
+-      return raw;
+-    }
+-
+-    if (raw is Map) {
+-      return Map<String, dynamic>.from(raw);
+-    }
+-
+-    throw Exception(
+-      'Unexpected backend response format.',
+-    );
+-  }
+-
+-  // ============================================================
+-  // ERROR HANDLING
+-  // ============================================================
+-
+-  Exception _handleDioException(
+-    DioException exception, {
+-    required String defaultMessage,
+-  }) {
+-    final int? statusCode =
+-        exception.response?.statusCode;
+-
+-    final dynamic responseData =
+-        exception.response?.data;
+-
+-    String? backendMessage;
+-
+-    if (responseData is Map) {
+-      final dynamic message =
+-          responseData['message'];
+-
+-      if (message != null &&
+-          message.toString().trim().isNotEmpty) {
+-        backendMessage =
+-            message.toString().trim();
+-      }
+-
+-      // Support validation error response.
+-      final dynamic errors =
+-          responseData['errors'];
+-
+-      if ((backendMessage == null ||
+-              backendMessage.isEmpty) &&
+-          errors != null) {
+-        backendMessage =
+-            errors.toString();
+-      }
+-    }
+-
+-    switch (exception.type) {
+-      case DioExceptionType.connectionTimeout:
+-      case DioExceptionType.sendTimeout:
+-      case DioExceptionType.receiveTimeout:
+-        return Exception(
+-          'Connection timed out. Please try again.',
+-        );
+-
+-      case DioExceptionType.connectionError:
+-        return Exception(
+-          'Cannot connect to BookEat backend.',
+-        );
+-
+-      default:
+-        break;
+-    }
+-
+-    switch (statusCode) {
+-      case 400:
+-        return Exception(
+-          backendMessage ??
+-              'Invalid onboarding information.',
+-        );
+-
+-      case 401:
+-        return Exception(
+-          backendMessage ??
+-              'Your login session has expired. Please login again.',
+-        );
+-
+-      case 403:
+-        return Exception(
+-          backendMessage ??
+-              'You do not have permission to perform this action.',
+-        );
+-
+-      case 404:
+-        return Exception(
+-          backendMessage ??
+-              'Restaurant or API endpoint was not found.',
+-        );
+-
+-      case 409:
+-        return Exception(
+-          backendMessage ??
+-              'The restaurant information conflicts with existing data.',
+-        );
+-
+-      case 422:
+-        return Exception(
+-          backendMessage ??
+-              'Complete all required onboarding steps before submission.',
+-        );
+-
+-      case 500:
+-      case 502:
+-      case 503:
+-        return Exception(
+-          backendMessage ??
+-              'BookEat server error. Please try again.',
+-        );
+-
+-      default:
+-        return Exception(
+-          backendMessage ?? defaultMessage,
+-        );
+-    }
+-  }
++import 'dart:convert';
++import 'package:dio/dio.dart';
++import '../models/restaurant_onboarding_model.dart';
++
++class OwnerOnboardingApi {
++  OwnerOnboardingApi({
++    required Dio dio,
++    required String baseUrl,
++  })  : _dio = dio,
++        _baseUrl = baseUrl.replaceAll(RegExp(r'/$'), '');
++
++  final Dio _dio;
++  final String _baseUrl;
++
++  // ============================================================
++  // HEADERS
++  // ============================================================
++
++  Options _options(String token) {
++    return Options(
++      headers: <String, dynamic>{
++        'Authorization': 'Bearer $token',
++        'Content-Type': 'application/json',
++        'Accept': 'application/json',
++      },
++    );
++  }
++
++  // ============================================================
++  // STEP 1 - CREATE RESTAURANT
++  // POST /api/v1/owner/restaurants
++  // ============================================================
++
++  Future<Map<String, dynamic>> createRestaurant(
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.post<dynamic>(
++        '$_baseUrl/owner/restaurants',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to create restaurant.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 1 - SAVE RESTAURANT DETAILS
++  // PUT /api/v1/owner/restaurants/{restaurantId}
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveDetails(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save restaurant details.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 2 - LOCATION
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveLocation(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/location',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save restaurant location.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 3 - BUSINESS INFORMATION
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveBusinessInfo(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/business-info',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save business information.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 4 - OPERATING HOURS
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveOperatingHours(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/operating-hours',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save operating hours.',
++      );
++    }
++  }
++
++  // ============================================================
++  // SERVICES
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveServices(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/services',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save restaurant services.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 5 - TABLE SETUP
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveTableSetup(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/table-setup',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save table setup.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 6 - RESERVATION SETTINGS
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveReservationSettings(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/reservation-settings',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save reservation settings.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 7 - TAKEAWAY SETTINGS
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveTakeawaySettings(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/takeaway-settings',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save takeaway settings.',
++      );
++    }
++  }
++
++  // ============================================================
++  // DINITICKET SETTINGS
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveDiniTicketSettings(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/diniticket-settings',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save DiniTicket settings.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 8 - MENU SETUP
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveMenuSetup(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/menu-setup',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save menu setup.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 9 - SETTLEMENT / PAYMENT DETAILS
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveSettlementProfile(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/settlement-profile',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save settlement profile.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 10 - POLICIES
++  // ============================================================
++
++  Future<Map<String, dynamic>> savePolicies(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/policies',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save restaurant policies.',
++      );
++    }
++  }
++
++  // ============================================================
++  // STEP 11 - TEAM ACCESS
++  // ============================================================
++
++  Future<Map<String, dynamic>> saveTeamAccess(
++    dynamic restaurantId,
++    Map<String, dynamic> body, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.put<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/team-access',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to save team access.',
++      );
++    }
++  }
++
++  // ============================================================
++  // FINAL STEP - SUBMIT FOR ADMIN VERIFICATION
++  // POST /api/v1/owner/restaurants/{restaurantId}/submit
++  // ============================================================
++
++  Future<Map<String, dynamic>?> findExistingRestaurant({required String token}) async {
++    try {
++      final result = _responseToMap(await _dio.get<dynamic>('$_baseUrl/owner/restaurants?size=100', options: _options(token)));
++      final rows = result['content'];
++      if (rows is! List) throw StateError('Unable to read existing restaurants.');
++      if (rows.isEmpty) return null;
++      if (rows.length != 1 || (result['totalElements'] is num && result['totalElements'] > 1)) {
++        throw StateError('Multiple restaurants exist. Resume onboarding with a specific restaurant ID.');
++      }
++      final row = Map<String, dynamic>.from(rows.single as Map);
++      if (!['DRAFT', 'REJECTED', 'CHANGES_REQUESTED'].contains(row['approvalStatus'])) {
++        throw StateError('This restaurant is already submitted or reviewed. Request changes before resubmitting.');
++      }
++      return getRestaurant(row['id'], token: token);
++    } on DioException catch (e) {
++      throw _handleDioException(e, defaultMessage: 'Unable to check existing restaurant.');
++    }
++  }
++
++  Future<Map<String, dynamic>> saveForm(String id, Map<String, dynamic> body, {required String token}) async {
++    try {
++      return _responseToMap(await _dio.put<dynamic>('$_baseUrl/owner/restaurants/$id/onboarding-form',
++        data: body, options: _options(token)));
++    } on DioException catch (e) {
++      throw _handleDioException(e, defaultMessage: 'Unable to save complete onboarding form.');
++    }
++  }
++
++  Future<Map<String, dynamic>> upload(String id, String type, String number,
++      int version, OnboardingUpload file, {required String token}) async {
++    try {
++      final body = FormData.fromMap({
++        'metadata': MultipartFile.fromString(jsonEncode({'version': version, 'documentType': type,
++          'documentNumber': number}), filename: 'metadata.json', contentType: DioMediaType('application', 'json')),
++        'file': MultipartFile.fromBytes(file.bytes, filename: file.name),
++      });
++      return _responseToMap(await _dio.post<dynamic>('$_baseUrl/owner/restaurants/$id/documents',
++        data: body, options: Options(headers: {'Authorization': 'Bearer $token'})));
++    } on DioException catch (e) {
++      throw _handleDioException(e, defaultMessage: 'Unable to upload $type.');
++    }
++  }
++
++  Future<Map<String, dynamic>> submitRestaurant(
++    dynamic restaurantId, {
++    required String token,
++    int? version,
++  }) async {
++    try {
++      final Map<String, dynamic> body = <String, dynamic>{};
++
++      if (version != null) {
++        body['version'] = version;
++      }
++
++      final response = await _dio.post<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId/submit',
++        data: body,
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage:
++            'Unable to submit restaurant for verification.',
++      );
++    }
++  }
++
++  // ============================================================
++  // GET OWNER RESTAURANT
++  // Useful when restoring onboarding after app restart.
++  // ============================================================
++
++  Future<Map<String, dynamic>> getRestaurant(
++    dynamic restaurantId, {
++    required String token,
++  }) async {
++    try {
++      final response = await _dio.get<dynamic>(
++        '$_baseUrl/owner/restaurants/$restaurantId',
++        options: _options(token),
++      );
++
++      return _responseToMap(response);
++    } on DioException catch (e) {
++      throw _handleDioException(
++        e,
++        defaultMessage: 'Unable to load restaurant.',
++      );
++    }
++  }
++
++  // ============================================================
++  // RESPONSE CONVERTER
++  // ============================================================
++
++  Map<String, dynamic> _responseToMap(
++    Response<dynamic> response,
++  ) {
++    final dynamic raw = response.data;
++
++    if (raw == null) throw Exception('Backend returned an empty response.');
++
++    if (raw is Map<String, dynamic>) {
++      // Some Spring Boot APIs use:
++      //
++      // {
++      //   "success": true,
++      //   "data": {...}
++      // }
++      //
++      // Unwrap data automatically when present.
++
++      final dynamic data = raw['data'];
++
++      if (data is Map) {
++        return Map<String, dynamic>.from(data);
++      }
++
++      return raw;
++    }
++
++    if (raw is Map) {
++      return Map<String, dynamic>.from(raw);
++    }
++
++    throw Exception(
++      'Unexpected backend response format.',
++    );
++  }
++
++  // ============================================================
++  // ERROR HANDLING
++  // ============================================================
++
++  Exception _handleDioException(
++    DioException exception, {
++    required String defaultMessage,
++  }) {
++    final int? statusCode =
++        exception.response?.statusCode;
++
++    final dynamic responseData =
++        exception.response?.data;
++
++    String? backendMessage;
++
++    if (responseData is Map) {
++      final dynamic message =
++          responseData['message'];
++
++      if (message != null &&
++          message.toString().trim().isNotEmpty) {
++        backendMessage =
++            message.toString().trim();
++      }
++
++      // Support validation error response.
++      final dynamic errors =
++          responseData['errors'];
++
++      if (errors is List && errors.isNotEmpty) {
++        final details = errors.map((e) => e is Map ? '${e['field'] ?? ''}: ${e['message'] ?? ''}' : e.toString()).join('; ');
++        backendMessage = [backendMessage, details].whereType<String>().join(' — ');
++      }
++    }
++
++    switch (exception.type) {
++      case DioExceptionType.connectionTimeout:
++      case DioExceptionType.sendTimeout:
++      case DioExceptionType.receiveTimeout:
++        return Exception(
++          'Connection timed out. Please try again.',
++        );
++
++      case DioExceptionType.connectionError:
++        return Exception(
++          'Cannot connect to BookEat backend.',
++        );
++
++      default:
++        break;
++    }
++
++    switch (statusCode) {
++      case 400:
++        return Exception(
++          backendMessage ??
++              'Invalid onboarding information.',
++        );
++
++      case 401:
++        return Exception(
++          backendMessage ??
++              'Your login session has expired. Please login again.',
++        );
++
++      case 403:
++        return Exception(
++          backendMessage ??
++              'You do not have permission to perform this action.',
++        );
++
++      case 404:
++        return Exception(
++          backendMessage ??
++              'Restaurant or API endpoint was not found.',
++        );
++
++      case 409:
++        return Exception(
++          backendMessage ??
++              'The restaurant information conflicts with existing data.',
++        );
++
++      case 422:
++        return Exception(
++          backendMessage ??
++              'Complete all required onboarding steps before submission.',
++        );
++
++      case 500:
++      case 502:
++      case 503:
++        return Exception(
++          backendMessage ??
++              'BookEat server error. Please try again.',
++        );
++
++      default:
++        return Exception(
++          backendMessage ?? defaultMessage,
++        );
++    }
++  }
+ }--- a/lib/features/onboarding/models/restaurant_onboarding_model.dart
++++ b/lib/features/onboarding/models/restaurant_onboarding_model.dart
+@@ -1,4 +1,12 @@
++import 'dart:typed_data';
+ import '../../../core/business_service.dart';
++
++class OnboardingUpload {
++  final String name;
++  final Uint8List bytes;
++  OnboardingUpload(this.name, this.bytes);
++}
++
+ 
+ // ============================================================
+ // OPERATING HOURS
+@@ -153,8 +161,10 @@
+   String postalCode;
+   String landmark;
+ 
+-  double? latitude = 28.6139;
+-  double? longitude = 77.2090;
++  double? latitude;
++  double? longitude;
++  String timezone = 'Asia/Kolkata';
++  final Map<String, OnboardingUpload> uploads = {};
+ 
+   // ============================================================
+   // STEP 3 - BUSINESS INFORMATION
+@@ -239,7 +249,7 @@
+   String upiId;
+ 
+   /// Kept for UI.
+-  /// Not currently accepted by SettlementProfile DTO.
++  /// Stored in the onboardingForm preferences.
+   String payoutSchedule;
+ 
+   // ============================================================
+@@ -468,7 +478,7 @@
+     final minute = int.parse(match.group(2)!);
+     final period = match.group(3)!.toUpperCase();
+ 
+-    if (hour < 1 || hour > 12) {
++    if (hour < 1 || hour > 12 || minute > 59) {
+       throw FormatException(
+         'Invalid operating hour: $value',
+       );
+@@ -489,11 +499,12 @@
+   }
+ 
+   static String normalizeTeamRole(String value) {
+-    return value
+-        .trim()
+-        .toUpperCase()
+-        .replaceAll('-', '_')
+-        .replaceAll(' ', '_');
++    final role = value.trim().toUpperCase().replaceAll(' ', '_');
++    return switch (role) {
++      'MANAGER' || 'RESTAURANT_MANAGER' => 'RESTAURANT_MANAGER',
++      'HOST' || 'HOST/RECEPTION' || 'RECEPTIONIST' || 'WAITER' || 'KITCHEN_STAFF' || 'ACCOUNTANT' || 'CASHIER' || 'CHEF' || 'STAFF' || 'RESTAURANT_STAFF' => 'RESTAURANT_STAFF',
++      _ => throw StateError('Unsupported team role: $value'),
++    };
+   }
+ 
+   // ============================================================
+@@ -501,6 +512,58 @@
+   //
+   // POST /api/v1/owner/restaurants
+   // ============================================================
++
++  /// Validate before creating a partial draft or making any save requests.
++  void validateSubmission() {
++    final previousVersion = version;
++    version ??= 0; // Only for local DTO validation; never sent to an existing row.
++    try {
++      toCreateRestaurantRequest();
++      if (description.trim().isEmpty) throw StateError('Enter a restaurant description.');
++      toLocationRequest();
++      toBusinessInfoRequest();
++      toOperatingHoursRequest();
++      toServicesRequest();
++      toTeamAccessRequest();
++      if (selectedServices.contains(BusinessService.restaurant) || selectedServices.contains(BusinessService.diniTicket)) {
++        toTableSetupRequest();
++      }
++      toSettlementProfileRequest();
++      if (businessName.trim().isEmpty) throw StateError('Enter the legal business name.');
++      if (cancellationPolicy.trim().isEmpty || refundPolicy.trim().isEmpty) {
++        throw StateError('Enter cancellation and refund policies.');
++      }
++      if (staff.any((s) => s.email.trim().isEmpty)) throw StateError('Every team member needs an email address.');
++      if (panNumber.trim().isNotEmpty && !RegExp(r'^[A-Z]{5}[0-9]{4}[A-Z]$').hasMatch(panNumber.trim().toUpperCase())) {
++        throw StateError('Enter a valid PAN number.');
++      }
++    } finally {
++      version = previousVersion;
++    }
++  }
++
++  Map<String, dynamic> toFormRequest() => {
++    'version': requireVersion(),
++    'form': {
++      'website': nullableString(website), 'cuisineType': nullableString(cuisineType),
++      'businessName': businessName.trim(), 'panNumber': nullableString(panNumber.toUpperCase()),
++      'landmark': nullableString(landmark), 'waitlistEnabled': waitlistEnabled,
++      'customerTableSelection': customerTableSelection,
++      'takeawayEnabled': takeawayEnabled, 'asapPickupEnabled': asapPickupEnabled,
++      'scheduledPickupEnabled': scheduledPickupEnabled, 'preparationTime': preparationTime,
++      'minimumOrderValue': minimumOrderValue, 'packagingCharge': packagingCharge,
++      'pickupInstructions': nullableString(pickupInstructions), 'payoutSchedule': payoutSchedule,
++      'noShowPolicy': nullableString(noShowPolicy), 'lateArrivalPolicy': nullableString(lateArrivalPolicy),
++      'takeawayCancellationPolicy': nullableString(takeawayCancellationPolicy),
++      'tables': tables.map((t) => {'tableNumber': t.tableNumber, 'capacity': t.capacity,
++        'location': t.location, 'available': t.available}).toList(),
++      'menuCategories': menuCategories.map((c) => {'name': c.name,
++        'items': c.items.map((i) => {'name': i.name, 'description': i.description, 'price': i.price,
++          'category': i.category, 'vegetarian': i.vegetarian, 'dineIn': i.dineIn, 'takeaway': i.takeaway}).toList()}).toList(),
++      'staff': staff.map((s) => {'name': s.name, 'phone': s.phone, 'email': s.email.trim().toLowerCase(),
++        'role': s.role, 'permissions': s.permissions}).toList(),
++    },
++  };
+ 
+   Map<String, dynamic> toCreateRestaurantRequest() {
+     if (restaurantName.trim().isEmpty) {
+@@ -537,11 +600,7 @@
+   // ============================================================
+ 
+   Map<String, dynamic> toOnboardingRequest() {
+-    // description is required by the backend (RESTAURANT_DETAILS check).
+-    // Fall back to restaurant name if the user left it blank.
+-    final descriptionValue = description.trim().isNotEmpty
+-        ? description.trim()
+-        : restaurantName.trim();
++    final descriptionValue = description.trim();
+ 
+     return <String, dynamic>{
+       'version': requireVersion(),
+@@ -603,8 +662,12 @@
+     var countryCode =
+         country.trim().toUpperCase();
+ 
+-    if (countryCode.length != 2) {
+-      countryCode = 'IN';
++    if (countryCode == 'INDIA') countryCode = 'IN';
++    if (!RegExp(r'^[A-Z]{2}$').hasMatch(countryCode)) {
++      throw StateError('Enter a two-letter country code (for example IN).');
++    }
++    if (!latitude!.isFinite || !longitude!.isFinite || latitude!.abs() > 90 || longitude!.abs() > 180) {
++      throw StateError('Enter valid restaurant coordinates.');
+     }
+ 
+     return <String, dynamic>{
+@@ -616,9 +679,9 @@
+       'state': state.trim(),
+       'postalCode': postalCode.trim(),
+       'country': countryCode,
+-      'latitude': latitude,
+-      'longitude': longitude,
+-      'timezone': 'Asia/Kolkata',
++      'latitude': double.parse(latitude!.toStringAsFixed(7)),
++      'longitude': double.parse(longitude!.toStringAsFixed(7)),
++      'timezone': timezone.trim(),
+     };
+   }
+ 
+@@ -634,7 +697,7 @@
+     final regNum = registrationNumber.trim();
+     final fssai = fssaiNumber.trim();
+ 
+-    if (regNum.isEmpty && fssai.isEmpty) {
++    if (regNum.isEmpty || !RegExp(r'^[0-9]{14}$').hasMatch(fssai)) {
+       throw StateError(
+         'Please enter at least your business registration number and FSSAI number.',
+       );
+@@ -644,7 +707,7 @@
+       'version': requireVersion(),
+ 
+       // Exact Spring DTO field.
+-      'businessRegistrationNumber': regNum.isEmpty ? 'PENDING' : regNum,
++      'businessRegistrationNumber': regNum,
+ 
+       'gstNumber': gstNumber.trim().isEmpty
+           ? null
+@@ -682,7 +745,7 @@
+             ? backendTime(hour.closingTime)
+             : null,
+         'closed': !hour.isOpen,
+-        'closesNextDay': false,
++        'closesNextDay': hour.isOpen && backendTime(hour.closingTime).compareTo(backendTime(hour.openingTime)) <= 0,
+       };
+     }).toList(growable: false);
+ 
+@@ -894,7 +957,7 @@
+       // IMPORTANT:
+       // This must exist in your Java MenuSetupMode enum.
+       // Change only if your enum uses another constant.
+-      'mode': 'MANUAL',
++      'mode': 'CREATE_IN_MENU_MODULE',
+ 
+       'externalMenuUrl': null,
+ 
+@@ -979,17 +1042,8 @@
+   // ============================================================
+ 
+   Map<String, dynamic> toPoliciesRequest() {
+-    // Use default policy text if the user left fields blank so the
+-    // POLICIES onboarding step is always marked complete after save.
+-    final cancellation = cancellationPolicy.trim().isNotEmpty
+-        ? cancellationPolicy.trim()
+-        : 'Standard cancellation policy applies. '
+-            'Please contact the restaurant for details.';
+-
+-    final refund = refundPolicy.trim().isNotEmpty
+-        ? refundPolicy.trim()
+-        : 'Refunds are processed within 5–7 business days. '
+-            'Please contact the restaurant for details.';
++    final cancellation = cancellationPolicy.trim();
++    final refund = refundPolicy.trim();
+ 
+     final additionalPolicies =
+         <String>[];
+@@ -1074,7 +1128,7 @@
+       'mode':
+           members.isEmpty
+               ? 'OWNER_ONLY'
+-              : 'TEAM',
++              : 'DRAFT_TEAM',
+ 
+       'acknowledged': true,
+ 
+--- a/lib/features/onboarding/presentation/steps/business_info_step.dart
++++ b/lib/features/onboarding/presentation/steps/business_info_step.dart
+@@ -1,4 +1,6 @@
+ import 'package:flutter/material.dart';
++import 'package:file_picker/file_picker.dart';
++import '../../models/restaurant_onboarding_model.dart';
+ import 'package:provider/provider.dart';
+ 
+ import '../../../../core/theme/app_colors.dart';
+@@ -43,6 +45,22 @@
+     _panNumber.dispose();
+     _fssaiNumber.dispose();
+     super.dispose();
++  }
++
++  Future<void> _pickDocument(String type) async {
++    final result = await FilePicker.platform.pickFiles(type: FileType.custom,
++      allowedExtensions: ['pdf','jpg','jpeg','png'], withData: true);
++    if (result == null || result.files.isEmpty || !mounted) return;
++    final file = result.files.single;
++    if (file.bytes == null || file.bytes!.isEmpty || file.bytes!.length > 5 * 1024 * 1024) {
++      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose a document up to 5 MB.')));
++      return;
++    }
++    final provider = context.read<OnboardingProvider>();
++    provider.data.uploads[type] = OnboardingUpload(file.name, file.bytes!);
++    if (type == 'BUSINESS_REGISTRATION') provider.data.registrationDocument = file.name;
++    if (type == 'FSSAI') provider.data.fssaiDocument = file.name;
++    provider.refresh();
+   }
+ 
+   void _save(OnboardingProvider provider) {
+@@ -113,6 +131,8 @@
+                   controller: _registrationNumber,
+                   label: 'Business Registration Number',
+                   hint: 'e.g. CIN / Reg No.',
++                  required: true,
++                  validator: (v) => v == null || v.trim().isEmpty ? 'Enter a registration number' : null,
+                 ),
+                 const SizedBox(height: 12),
+                 AppTextField(
+@@ -162,6 +182,8 @@
+                         controller: _registrationNumber,
+                         label: 'Business Registration Number',
+                         hint: 'e.g. CIN / Reg No.',
++                  required: true,
++                  validator: (v) => v == null || v.trim().isEmpty ? 'Enter a registration number' : null,
+                       ),
+                     ),
+                     const SizedBox(width: 12),
+@@ -232,23 +254,17 @@
+                 UploadField(
+                   label: 'Business Registration Certificate',
+                   title: 'Upload Registration Doc',
+-                  description: 'PDF, JPG or PNG up to 10MB',
++                  description: 'PDF, JPG or PNG up to 5MB',
+                   selectedFileName: data.registrationDocument,
+-                  onTap: () {
+-                    data.registrationDocument = 'registration_cert.pdf';
+-                    provider.refresh();
+-                  },
++                  onTap: () => _pickDocument('BUSINESS_REGISTRATION'),
+                 ),
+                 const SizedBox(height: 12),
+                 UploadField(
+                   label: 'FSSAI License Document',
+                   title: 'Upload FSSAI License',
+-                  description: 'PDF, JPG or PNG up to 10MB',
++                  description: 'PDF, JPG or PNG up to 5MB',
+                   selectedFileName: data.fssaiDocument,
+-                  onTap: () {
+-                    data.fssaiDocument = 'fssai_license.pdf';
+-                    provider.refresh();
+-                  },
++                  onTap: () => _pickDocument('FSSAI'),
+                 ),
+               ] else ...[
+                 Row(
+@@ -257,12 +273,9 @@
+                       child: UploadField(
+                         label: 'Business Registration Certificate',
+                         title: 'Upload Registration Doc',
+-                        description: 'PDF, JPG or PNG up to 10MB',
++                        description: 'PDF, JPG or PNG up to 5MB',
+                         selectedFileName: data.registrationDocument,
+-                        onTap: () {
+-                          data.registrationDocument = 'registration_cert.pdf';
+-                          provider.refresh();
+-                        },
++                        onTap: () => _pickDocument('BUSINESS_REGISTRATION'),
+                       ),
+                     ),
+                     const SizedBox(width: 12),
+@@ -270,12 +283,9 @@
+                       child: UploadField(
+                         label: 'FSSAI License Document',
+                         title: 'Upload FSSAI License',
+-                        description: 'PDF, JPG or PNG up to 10MB',
++                        description: 'PDF, JPG or PNG up to 5MB',
+                         selectedFileName: data.fssaiDocument,
+-                        onTap: () {
+-                          data.fssaiDocument = 'fssai_license.pdf';
+-                          provider.refresh();
+-                        },
++                        onTap: () => _pickDocument('FSSAI'),
+                       ),
+                     ),
+                   ],
+--- a/lib/features/onboarding/presentation/steps/location_step.dart
++++ b/lib/features/onboarding/presentation/steps/location_step.dart
+@@ -1,296 +1,337 @@
+-import 'package:flutter/material.dart';
+-import 'package:provider/provider.dart';
+-
+-import '../../../../core/widgets/app_text_field.dart';
+-import '../../../../core/widgets/primary_button.dart';
+-
+-import '../../provider/onboarding_provider.dart';
+-
+-class LocationStep
+-    extends StatefulWidget {
+-
+-  const LocationStep({
+-    super.key,
+-  });
+-
+-  @override
+-  State<LocationStep>
+-      createState() =>
+-          _LocationStepState();
+-}
+-
+-class _LocationStepState
+-    extends State<LocationStep> {
+-
+-  final formKey = GlobalKey<FormState>();
+-
+-  final address1 =
+-      TextEditingController();
+-
+-  final address2 =
+-      TextEditingController();
+-
+-  final city =
+-      TextEditingController();
+-
+-  final state =
+-      TextEditingController();
+-
+-  final country =
+-      TextEditingController(
+-    text: 'India',
+-  );
+-
+-  final postalCode =
+-      TextEditingController();
+-
+-  final landmark =
+-      TextEditingController();
+-
+-  void _continue() {
+-    if (!(formKey.currentState?.validate() ?? false)) return;
+-
+-    final provider =
+-        context.read<
+-            OnboardingProvider>();
+-
+-    provider.data.addressLine1 =
+-        address1.text.trim();
+-
+-    provider.data.addressLine2 =
+-        address2.text.trim();
+-
+-    provider.data.city =
+-        city.text.trim();
+-
+-    provider.data.state =
+-        state.text.trim();
+-
+-    provider.data.country =
+-        country.text.trim();
+-
+-    provider.data.postalCode =
+-        postalCode.text.trim();
+-
+-    provider.data.landmark =
+-        landmark.text.trim();
+-
+-    provider.nextStep();
+-  }
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    return Form(
+-      key: formKey,
+-      child: Column(
+-      crossAxisAlignment:
+-          CrossAxisAlignment.start,
+-
+-      children: [
+-        const Text(
+-          'Step 2 of 12',
+-
+-          style: TextStyle(
+-            color:
+-                Color(0xFFE5A500),
+-
+-            fontWeight:
+-                FontWeight.bold,
+-          ),
+-        ),
+-
+-        const SizedBox(height: 7),
+-
+-        const Text(
+-          'Where is your restaurant located?',
+-
+-          style: TextStyle(
+-            fontSize: 24,
+-            fontWeight:
+-                FontWeight.bold,
+-          ),
+-        ),
+-
+-        const SizedBox(height: 25),
+-
+-        AppTextField(
+-          label: 'Address Line 1',
+-          hint:
+-              'Enter restaurant address',
+-          controller: address1,
+-          required: true,
+-          prefixIcon:
+-              Icons.location_on_outlined,
+-          validator: (value) =>
+-              value == null || value.trim().isEmpty ? 'Address Line 1 is required' : null,
+-        ),
+-
+-        const SizedBox(height: 16),
+-
+-        AppTextField(
+-          label: 'Address Line 2',
+-          hint:
+-              'Apartment, floor, etc. (optional)',
+-          controller: address2,
+-        ),
+-
+-        const SizedBox(height: 16),
+-
+-        LayoutBuilder(
+-          builder:
+-              (context, constraints) {
+-
+-            final desktop =
+-                constraints.maxWidth >
+-                    700;
+-
+-            final width = desktop
+-                ? (constraints.maxWidth -
+-                        16) /
+-                    2
+-                : constraints.maxWidth;
+-
+-            return Wrap(
+-              spacing: 16,
+-              runSpacing: 16,
+-
+-              children: [
+-                SizedBox(
+-                  width: width,
+-
+-                  child: AppTextField(
+-                    label: 'City',
+-                    hint: 'Enter city',
+-                    controller: city,
+-                    required: true,
+-                    validator: (value) =>
+-                        value == null || value.trim().isEmpty ? 'City is required' : null,
+-                  ),
+-                ),
+-
+-                SizedBox(
+-                  width: width,
+-
+-                  child: AppTextField(
+-                    label: 'State',
+-                    hint: 'Enter state',
+-                    controller: state,
+-                    required: true,
+-                    validator: (value) =>
+-                        value == null || value.trim().isEmpty ? 'State is required' : null,
+-                  ),
+-                ),
+-
+-                SizedBox(
+-                  width: width,
+-
+-                  child: AppTextField(
+-                    label: 'Country',
+-                    hint: 'Country',
+-                    controller: country,
+-                    required: true,
+-                    validator: (value) =>
+-                        value == null || value.trim().isEmpty ? 'Country is required' : null,
+-                  ),
+-                ),
+-
+-                SizedBox(
+-                  width: width,
+-
+-                  child: AppTextField(
+-                    label:
+-                        'ZIP / Postal Code',
+-                    hint:
+-                        'Enter postal code',
+-                    controller:
+-                        postalCode,
+-                    required: true,
+-                    validator: (value) =>
+-                        value == null || value.trim().isEmpty ? 'Postal code is required' : null,
+-                  ),
+-                ),
+-              ],
+-            );
+-          },
+-        ),
+-
+-        const SizedBox(height: 16),
+-
+-        AppTextField(
+-          label: 'Landmark',
+-          hint:
+-              'Enter nearby landmark',
+-          controller: landmark,
+-        ),
+-
+-/*
+-        const SizedBox(height: 20),
+-
+-        Container(
+-          height: 230,
+-          width: double.infinity,
+-
+-          decoration: BoxDecoration(
+-            color:
+-                const Color(
+-                  0xFFFFF8E6,
+-                ),
+-
+-            borderRadius:
+-                BorderRadius.circular(15),
+-
+-            border: Border.all(
+-              color:
+-                  const Color(
+-                    0xFFE5A500,
+-                  ),
+-            ),
+-          ),
+-
+-          child: const Center(
+-            child: Column(
+-              mainAxisSize:
+-                  MainAxisSize.min,
+-
+-              children: [
+-                Icon(
+-                  Icons
+-                      .map_outlined,
+-                  size: 50,
+-                  color:
+-                      Color(
+-                        0xFFE5A500,
+-                      ),
+-                ),
+-
+-                SizedBox(height: 10),
+-
+-                Text(
+-                  'Pin your restaurant location',
+-                  style: TextStyle(
+-                    fontWeight:
+-                        FontWeight.w600,
+-                  ),
+-                ),
+-
+-                Text(
+-                  'Google Maps integration will be added here',
+-                  style: TextStyle(
+-                    color: Colors.grey,
+-                  ),
+-                ),
+-              ],
+-            ),
+-          ),
+-        ), */
+-
+-        PrimaryButton(
+-          text: 'SAVE & CONTINUE',
+-          trailingIcon: Icons.arrow_forward,
+-          onPressed: _continue,
+-        ),
+-      ],
+-    ),
+-    );
+-  }
++import 'package:flutter/material.dart';
++import 'package:provider/provider.dart';
++
++import '../../../../core/widgets/app_text_field.dart';
++import '../../../../core/widgets/primary_button.dart';
++
++import '../../provider/onboarding_provider.dart';
++
++class LocationStep
++    extends StatefulWidget {
++
++  const LocationStep({
++    super.key,
++  });
++
++  @override
++  State<LocationStep>
++      createState() =>
++          _LocationStepState();
++}
++
++class _LocationStepState
++    extends State<LocationStep> {
++
++  final formKey = GlobalKey<FormState>();
++
++  final address1 =
++      TextEditingController();
++
++  final address2 =
++      TextEditingController();
++
++  final city =
++      TextEditingController();
++
++  final state =
++      TextEditingController();
++
++  final country =
++      TextEditingController(
++    text: 'India',
++  );
++
++  final postalCode =
++      TextEditingController();
++
++  final landmark =
++      TextEditingController();
++
++  final latitude = TextEditingController();
++  final longitude = TextEditingController();
++  final timezone = TextEditingController();
++
++  @override
++  void initState() {
++    super.initState();
++    final d = context.read<OnboardingProvider>().data;
++    address1.text = d.addressLine1; address2.text = d.addressLine2;
++    city.text = d.city; state.text = d.state; country.text = d.country;
++    postalCode.text = d.postalCode; landmark.text = d.landmark;
++    latitude.text = d.latitude?.toString() ?? ''; longitude.text = d.longitude?.toString() ?? '';
++    timezone.text = d.timezone;
++  }
++
++  @override
++  void dispose() {
++    for (final c in [address1,address2,city,state,country,postalCode,landmark,latitude,longitude,timezone]) { c.dispose(); }
++    super.dispose();
++  }
++
++  String? coordinate(String? value, double limit) {
++    final n = double.tryParse(value?.trim() ?? '');
++    return n == null || !n.isFinite || n.abs() > limit ? 'Enter a value between -$limit and $limit' : null;
++  }
++
++  void _continue() {
++    if (!(formKey.currentState?.validate() ?? false)) return;
++
++    final provider =
++        context.read<
++            OnboardingProvider>();
++
++    provider.data.addressLine1 =
++        address1.text.trim();
++
++    provider.data.addressLine2 =
++        address2.text.trim();
++
++    provider.data.city =
++        city.text.trim();
++
++    provider.data.state =
++        state.text.trim();
++
++    provider.data.country =
++        country.text.trim();
++
++    provider.data.postalCode =
++        postalCode.text.trim();
++
++    provider.data.landmark =
++        landmark.text.trim();
++
++    provider.data.latitude = double.parse(latitude.text.trim());
++    provider.data.longitude = double.parse(longitude.text.trim());
++    provider.data.timezone = timezone.text.trim();
++    provider.nextStep();
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    return Form(
++      key: formKey,
++      child: Column(
++      crossAxisAlignment:
++          CrossAxisAlignment.start,
++
++      children: [
++        const Text(
++          'Step 2 of 12',
++
++          style: TextStyle(
++            color:
++                Color(0xFFE5A500),
++
++            fontWeight:
++                FontWeight.bold,
++          ),
++        ),
++
++        const SizedBox(height: 7),
++
++        const Text(
++          'Where is your restaurant located?',
++
++          style: TextStyle(
++            fontSize: 24,
++            fontWeight:
++                FontWeight.bold,
++          ),
++        ),
++
++        const SizedBox(height: 25),
++
++        AppTextField(
++          label: 'Address Line 1',
++          hint:
++              'Enter restaurant address',
++          controller: address1,
++          required: true,
++          prefixIcon:
++              Icons.location_on_outlined,
++          validator: (value) =>
++              value == null || value.trim().isEmpty ? 'Address Line 1 is required' : null,
++        ),
++
++        const SizedBox(height: 16),
++
++        AppTextField(
++          label: 'Address Line 2',
++          hint:
++              'Apartment, floor, etc. (optional)',
++          controller: address2,
++        ),
++
++        const SizedBox(height: 16),
++
++        LayoutBuilder(
++          builder:
++              (context, constraints) {
++
++            final desktop =
++                constraints.maxWidth >
++                    700;
++
++            final width = desktop
++                ? (constraints.maxWidth -
++                        16) /
++                    2
++                : constraints.maxWidth;
++
++            return Wrap(
++              spacing: 16,
++              runSpacing: 16,
++
++              children: [
++                SizedBox(
++                  width: width,
++
++                  child: AppTextField(
++                    label: 'City',
++                    hint: 'Enter city',
++                    controller: city,
++                    required: true,
++                    validator: (value) =>
++                        value == null || value.trim().isEmpty ? 'City is required' : null,
++                  ),
++                ),
++
++                SizedBox(
++                  width: width,
++
++                  child: AppTextField(
++                    label: 'State',
++                    hint: 'Enter state',
++                    controller: state,
++                    required: true,
++                    validator: (value) =>
++                        value == null || value.trim().isEmpty ? 'State is required' : null,
++                  ),
++                ),
++
++                SizedBox(
++                  width: width,
++
++                  child: AppTextField(
++                    label: 'Country',
++                    hint: 'Country',
++                    controller: country,
++                    required: true,
++                    validator: (value) =>
++                        value == null || value.trim().isEmpty ? 'Country is required' : null,
++                  ),
++                ),
++
++                SizedBox(
++                  width: width,
++
++                  child: AppTextField(
++                    label:
++                        'ZIP / Postal Code',
++                    hint:
++                        'Enter postal code',
++                    controller:
++                        postalCode,
++                    required: true,
++                    validator: (value) =>
++                        value == null || value.trim().isEmpty ? 'Postal code is required' : null,
++                  ),
++                ),
++              ],
++            );
++          },
++        ),
++
++        const SizedBox(height: 16),
++
++        AppTextField(
++          label: 'Landmark',
++          hint:
++              'Enter nearby landmark',
++          controller: landmark,
++        ),
++
++/*
++        const SizedBox(height: 20),
++
++        Container(
++          height: 230,
++          width: double.infinity,
++
++          decoration: BoxDecoration(
++            color:
++                const Color(
++                  0xFFFFF8E6,
++                ),
++
++            borderRadius:
++                BorderRadius.circular(15),
++
++            border: Border.all(
++              color:
++                  const Color(
++                    0xFFE5A500,
++                  ),
++            ),
++          ),
++
++          child: const Center(
++            child: Column(
++              mainAxisSize:
++                  MainAxisSize.min,
++
++              children: [
++                Icon(
++                  Icons
++                      .map_outlined,
++                  size: 50,
++                  color:
++                      Color(
++                        0xFFE5A500,
++                      ),
++                ),
++
++                SizedBox(height: 10),
++
++                Text(
++                  'Pin your restaurant location',
++                  style: TextStyle(
++                    fontWeight:
++                        FontWeight.w600,
++                  ),
++                ),
++
++                Text(
++                  'Google Maps integration will be added here',
++                  style: TextStyle(
++                    color: Colors.grey,
++                  ),
++                ),
++              ],
++            ),
++          ),
++        ), */
++
++        const SizedBox(height: 16),
++        AppTextField(label: 'Latitude', hint: 'Restaurant map latitude', controller: latitude,
++          required: true, keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
++          validator: (v) => coordinate(v, 90)),
++        const SizedBox(height: 16),
++        AppTextField(label: 'Longitude', hint: 'Restaurant map longitude', controller: longitude,
++          required: true, keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
++          validator: (v) => coordinate(v, 180)),
++        const SizedBox(height: 16),
++        AppTextField(label: 'Time zone', hint: 'Asia/Kolkata', controller: timezone, required: true,
++          validator: (v) => v == null || v.trim().isEmpty ? 'Enter a time zone' : null),
++        const SizedBox(height: 20),
++        PrimaryButton(
++          text: 'SAVE & CONTINUE',
++          trailingIcon: Icons.arrow_forward,
++          onPressed: _continue,
++        ),
++      ],
++    ),
++    );
++  }
+ }--- a/lib/features/onboarding/presentation/steps/restaurant_details_step.dart
++++ b/lib/features/onboarding/presentation/steps/restaurant_details_step.dart
+@@ -1,6 +1,5 @@
+-import 'dart:convert';
++import '../../models/restaurant_onboarding_model.dart';
+ import 'package:file_picker/file_picker.dart';
+-import 'package:flutter/foundation.dart';
+ import 'package:flutter/material.dart';
+ import 'package:provider/provider.dart';
+ 
+@@ -98,7 +97,8 @@
+ 
+   Future<void> _pickLogo() async {
+     final result = await FilePicker.platform.pickFiles(
+-      type: FileType.image,
++      type: FileType.custom,
++      allowedExtensions: ['jpg', 'jpeg', 'png'],
+       withData: true,
+     );
+ 
+@@ -107,50 +107,29 @@
+     }
+ 
+     final file = result.files.single;
+-    String? path;
+-    if (kIsWeb) {
+-      if (file.bytes != null) {
+-        final base64Image = base64Encode(file.bytes!);
+-        final mime = (file.extension?.toLowerCase() == 'png') ? 'image/png' : 'image/jpeg';
+-        path = 'data:$mime;base64,$base64Image';
+-      } else {
+-        path = file.name;
+-      }
+-    } else {
+-      path = file.path ?? file.name;
++    if (file.bytes == null || file.bytes!.isEmpty || file.bytes!.length > 5 * 1024 * 1024) {
++      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose a JPG or PNG image up to 5 MB.')));
++      return;
+     }
+-
+-    if (path != null && mounted) {
+-      context.read<OnboardingProvider>().setLogo(path);
++    if (mounted) {
++      final provider = context.read<OnboardingProvider>();
++      provider.data.uploads['LOGO'] = OnboardingUpload(file.name, file.bytes!);
++      provider.setLogo(file.name);
+     }
+   }
+ 
+   Future<void> _pickCoverImage() async {
+-    final result = await FilePicker.platform.pickFiles(
+-      type: FileType.image,
+-      withData: true,
+-    );
+-
+-    if (result == null || result.files.isEmpty) {
++    final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['jpg','jpeg','png'], withData: true);
++    if (result == null || result.files.isEmpty) return;
++    final file = result.files.single;
++    if (file.bytes == null || file.bytes!.isEmpty || file.bytes!.length > 5 * 1024 * 1024) {
++      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Choose a JPG or PNG image up to 5 MB.')));
+       return;
+     }
+-
+-    final file = result.files.single;
+-    String? path;
+-    if (kIsWeb) {
+-      if (file.bytes != null) {
+-        final base64Image = base64Encode(file.bytes!);
+-        final mime = (file.extension?.toLowerCase() == 'png') ? 'image/png' : 'image/jpeg';
+-        path = 'data:$mime;base64,$base64Image';
+-      } else {
+-        path = file.name;
+-      }
+-    } else {
+-      path = file.path ?? file.name;
+-    }
+-
+-    if (path != null && mounted) {
+-      context.read<OnboardingProvider>().setCoverImage(path);
++    if (mounted) {
++      final provider = context.read<OnboardingProvider>();
++      provider.data.uploads['COVER_IMAGE'] = OnboardingUpload(file.name, file.bytes!);
++      provider.setCoverImage(file.name);
+     }
+   }
+ 
+--- a/lib/features/onboarding/presentation/steps/review_submit_step.dart
++++ b/lib/features/onboarding/presentation/steps/review_submit_step.dart
+@@ -1,530 +1,518 @@
+-import 'package:flutter/material.dart';
+-import 'package:provider/provider.dart';
+-
+-import '../../../../core/app_routes.dart';
+-import '../../../../core/business_service.dart';
+-import '../../../../core/theme/app_colors.dart';
+-import '../../../../core/widgets/primary_button.dart';
+-import '../../../../features/session/state/owner_session_provider.dart';
+-import '../../provider/onboarding_provider.dart';
+-
+-class ReviewSubmitStep extends StatefulWidget {
+-  const ReviewSubmitStep({super.key});
+-
+-  @override
+-  State<ReviewSubmitStep> createState() => _ReviewSubmitStepState();
+-}
+-
+-class _ReviewSubmitStepState extends State<ReviewSubmitStep> {
+-  bool accepted = false;
+-  bool submitting = false;
+-
+- Future<void> _submit() async {
+-  final provider = context.read<OnboardingProvider>();
+-
+-  // 1. Validate selected business services
+-  if (!provider.validateBusinessServices()) {
+-    ScaffoldMessenger.of(context).showSnackBar(
+-      const SnackBar(
+-        content: Text(
+-          'Please select at least one business service.',
+-        ),
+-      ),
+-    );
+-    return;
+-  }
+-
+-  setState(() => submitting = true);
+-
+-  try {
+-    final sessionProvider = context.read<OwnerSessionProvider>();
+-
+-    // 2. Get or create owner JWT
+-    String? token = sessionProvider.token;
+-
+-
+-    if (token == null || token.trim().isEmpty) {
+-      // No session yet – register the owner using email + password from Step 1.
+-      final email = provider.data.email.trim();
+-      final password = provider.data.password;
+-
+-      if (email.isEmpty || password.isEmpty) {
+-        ScaffoldMessenger.of(context).showSnackBar(
+-          const SnackBar(
+-            content: Text(
+-              'Restaurant email and password are required. '
+-              'Please go back to Step 1 and fill them in.',
+-            ),
+-          ),
+-        );
+-        return;
+-      }
+-
+-      // Split restaurant name as first/last name for owner account.
+-      final nameParts = provider.data.restaurantName.trim().split(' ');
+-      final firstName = nameParts.isNotEmpty ? nameParts.first : 'Owner';
+-      final lastName = nameParts.length > 1
+-          ? nameParts.sublist(1).join(' ')
+-          : 'Account';
+-
+-      final session = await sessionProvider.registerOwner(
+-        firstName: firstName,
+-        lastName: lastName,
+-        email: email,
+-        password: password,
+-        phoneNumber: provider.data.phone.trim().isEmpty
+-            ? null
+-            : provider.data.phone.trim(),
+-      );
+-
+-      if (!mounted) return;
+-
+-      if (session == null) {
+-        final err = sessionProvider.lastError;
+-        ScaffoldMessenger.of(context).showSnackBar(
+-          SnackBar(
+-            content: Text(
+-              err?.toString() ??
+-                  'Account registration failed. Please check your email and password.',
+-            ),
+-          ),
+-        );
+-        return;
+-      }
+-
+-      token = session.token;
+-    }
+-
+-    // 3. Give JWT to onboarding provider
+-    provider.setToken(token);
+-
+-
+-    // 4. Ensure restaurant is created on backend
+-    if (!provider.hasRestaurant) {
+-      final created = await provider.createRestaurant();
+-      if (!created) {
+-        if (!mounted) return;
+-        ScaffoldMessenger.of(context).showSnackBar(
+-          SnackBar(
+-            content: Text(
+-              provider.errorMessage ??
+-                  'Failed to create restaurant. Please try again.',
+-            ),
+-          ),
+-        );
+-        return;
+-      }
+-    }
+-
+-    // 5. Save ALL onboarding steps then submit for verification.
+-    //    saveAllAndSubmit() persists location, business info, hours,
+-    //    services, policies, team access etc. before calling POST /submit.
+-    final submitted = await provider.saveAllAndSubmit();
+-
+-    if (!mounted) return;
+-
+-    if (submitted) {
+-      await sessionProvider.refreshSession();
+-      _showSuccess();
+-    } else {
+-      ScaffoldMessenger.of(context).showSnackBar(
+-        SnackBar(
+-          content: Text(
+-            provider.errorMessage ??
+-                'Submission failed. Please ensure all required fields are completed.',
+-          ),
+-          duration: const Duration(seconds: 5),
+-        ),
+-      );
+-    }
+-  } catch (error) {
+-    if (!mounted) return;
+-
+-    ScaffoldMessenger.of(context).showSnackBar(
+-      SnackBar(
+-        content: Text(
+-          'Restaurant submission failed: $error',
+-        ),
+-      ),
+-    );
+-  } finally {
+-    if (mounted) {
+-      setState(() => submitting = false);
+-    }
+-  }
+-}
+-
+-  void _showSuccess() {
+-    showDialog(
+-      context: context,
+-      barrierDismissible: false,
+-      builder: (dialogContext) {
+-        return AlertDialog(
+-          content: SizedBox(
+-            width: 430,
+-            child: Column(
+-              mainAxisSize: MainAxisSize.min,
+-              children: [
+-                const CircleAvatar(
+-                  radius: 42,
+-                  backgroundColor: Color(0xFFEAF7EC),
+-                  child: Icon(
+-                    Icons.check_circle,
+-                    size: 55,
+-                    color: Colors.green,
+-                  ),
+-                ),
+-
+-                const SizedBox(height: 20),
+-
+-                const Text(
+-                  'Restaurant Submitted!',
+-                  style: TextStyle(
+-                    fontSize: 23,
+-                    fontWeight: FontWeight.bold,
+-                  ),
+-                ),
+-
+-                const SizedBox(height: 10),
+-
+-                const Text(
+-                  'Your restaurant is under review. Our team will verify your information and notify you once your restaurant is approved.',
+-                  textAlign: TextAlign.center,
+-                  style: TextStyle(
+-                    color: AppColors.textSecondary,
+-                    height: 1.5,
+-                  ),
+-                ),
+-
+-                const SizedBox(height: 20),
+-
+-                Container(
+-                  padding: const EdgeInsets.symmetric(
+-                    horizontal: 18,
+-                    vertical: 10,
+-                  ),
+-                  decoration: BoxDecoration(
+-                    color: const Color(0xFFFFF4CC),
+-                    borderRadius: BorderRadius.circular(25),
+-                  ),
+-                  child: const Text(
+-                    '● Verification Pending',
+-                    style: TextStyle(
+-                      color: Color(0xFFB17A00),
+-                      fontWeight: FontWeight.w600,
+-                    ),
+-                  ),
+-                ),
+-
+-                const SizedBox(height: 25),
+-
+-                SizedBox(
+-                  width: double.infinity,
+-                  child: ElevatedButton(
+-                    onPressed: () {
+-                      Navigator.pop(dialogContext);
+-                      Navigator.of(context).pushNamedAndRemoveUntil(
+-                        AppRoutes.welcome,
+-                        (route) => false,
+-                      );
+-                    },
+-                    child: const Text('DONE'),
+-                  ),
+-                ),
+-              ],
+-            ),
+-          ),
+-        );
+-      },
+-    );
+-  }
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    final provider = context.watch<OnboardingProvider>();
+-    final data = provider.data;
+-
+-    final totalMenuItems = data.menuCategories.fold<int>(
+-      0,
+-      (total, category) => total + category.items.length,
+-    );
+-
+-    return Column(
+-      crossAxisAlignment: CrossAxisAlignment.start,
+-      children: [
+-        const Text(
+-          'Step 12 of 12',
+-          style: TextStyle(
+-            color: AppColors.primaryGold,
+-            fontWeight: FontWeight.bold,
+-          ),
+-        ),
+-
+-        const SizedBox(height: 7),
+-
+-        const Text(
+-          'Review your restaurant',
+-          style: TextStyle(
+-            fontSize: 24,
+-            fontWeight: FontWeight.bold,
+-          ),
+-        ),
+-
+-        const SizedBox(height: 5),
+-
+-        const Text(
+-          'Check your information before submitting it for verification.',
+-          style: TextStyle(color: AppColors.textSecondary),
+-        ),
+-
+-        const SizedBox(height: 25),
+-
+-        _section(
+-          icon: Icons.storefront_outlined,
+-          title: 'Restaurant',
+-          step: 0,
+-          provider: provider,
+-          children: [
+-            _row('Name', data.restaurantName),
+-            _row('Restaurant Type', data.restaurantType),
+-            _row('Cuisine', data.cuisineType),
+-            _row('Phone', data.phone),
+-            _row('Email', data.email),
+-          ],
+-        ),
+-
+-        _section(
+-          icon: Icons.business_center_outlined,
+-          title: 'Business Services',
+-          step: 0,
+-          provider: provider,
+-          children: BusinessService.values
+-              .map(
+-                (service) => _row(
+-                  service.label,
+-                  data.selectedServices.contains(service)
+-                      ? 'Enabled'
+-                      : 'Not enabled',
+-                ),
+-              )
+-              .toList(),
+-        ),
+-
+-        _section(
+-          icon: Icons.location_on_outlined,
+-          title: 'Location',
+-          step: 1,
+-          provider: provider,
+-          children: [
+-            _row('Address', data.addressLine1),
+-            _row('City', data.city),
+-            _row('State', data.state),
+-            _row('Postal Code', data.postalCode),
+-          ],
+-        ),
+-
+-        _section(
+-          icon: Icons.business_outlined,
+-          title: 'Business Information',
+-          step: 2,
+-          provider: provider,
+-          children: [
+-            _row('Legal Name', data.businessName),
+-            _row('GST Number', data.gstNumber),
+-            _row('PAN Number', data.panNumber),
+-            _row('FSSAI', data.fssaiNumber),
+-          ],
+-        ),
+-
+-        _section(
+-          icon: Icons.schedule,
+-          title: 'Operations',
+-          step: 3,
+-          provider: provider,
+-          children: [
+-            _row(
+-              'Open Days',
+-              '${data.operatingHours.values.where((e) => e.isOpen).length} days/week',
+-            ),
+-            _row('Tables', '${data.tables.length}'),
+-            _row(
+-              'Reservation Duration',
+-              '${data.reservationDuration} minutes',
+-            ),
+-            _row(
+-              'Takeaway',
+-              data.selectedServices.contains(BusinessService.takeaway)
+-                  ? 'Enabled'
+-                  : 'Not enabled',
+-            ),
+-          ],
+-        ),
+-
+-        _section(
+-          icon: Icons.restaurant_menu,
+-          title: 'Menu',
+-          step: 7,
+-          provider: provider,
+-          children: [
+-            _row(
+-              'Categories',
+-              '${data.menuCategories.length}',
+-            ),
+-            _row('Menu Items', '$totalMenuItems'),
+-          ],
+-        ),
+-
+-        _section(
+-          icon: Icons.account_balance_outlined,
+-          title: 'Payment',
+-          step: 8,
+-          provider: provider,
+-          children: [
+-            _row('Bank', data.bankName),
+-            _row('Account Holder', data.accountHolderName),
+-            _row('IFSC', data.ifscCode),
+-            _row('Payout', data.payoutSchedule),
+-          ],
+-        ),
+-
+-        _section(
+-          icon: Icons.groups_outlined,
+-          title: 'Team',
+-          step: 10,
+-          provider: provider,
+-          children: [
+-            _row(
+-              'Team Members',
+-              '${data.staff.length}',
+-            ),
+-          ],
+-        ),
+-
+-        const SizedBox(height: 10),
+-
+-        Container(
+-          decoration: BoxDecoration(
+-            color: AppColors.lightGold,
+-            borderRadius: BorderRadius.circular(13),
+-            border: Border.all(
+-              color: AppColors.primaryGold.withValues(alpha: .4),
+-            ),
+-          ),
+-          child: Material(
+-            color: Colors.transparent,
+-            child: Padding(
+-              padding: const EdgeInsets.all(18),
+-              child: CheckboxListTile(
+-                contentPadding: EdgeInsets.zero,
+-                activeColor: AppColors.primaryGold,
+-                value: accepted,
+-                title: const Text(
+-                  'I confirm that the information provided is correct.',
+-                  style: TextStyle(fontWeight: FontWeight.w600),
+-                ),
+-                subtitle: const Text(
+-                  'I agree to DiniBee Restaurant Partner terms, policies and verification requirements.',
+-                ),
+-                onChanged: (value) {
+-                  setState(() => accepted = value ?? false);
+-                },
+-              ),
+-            ),
+-          ),
+-        ),
+-
+-        const SizedBox(height: 25),
+-
+-        PrimaryButton(
+-          text: submitting
+-              ? 'SUBMITTING...'
+-              : 'SUBMIT FOR VERIFICATION',
+-          loading: submitting,
+-          trailingIcon: Icons.verified_outlined,
+-          onPressed: accepted && !submitting ? _submit : null,
+-        ),
+-      ],
+-    );
+-  }
+-
+-  Widget _section({
+-    required IconData icon,
+-    required String title,
+-    required int step,
+-    required OnboardingProvider provider,
+-    required List<Widget> children,
+-  }) {
+-    return Container(
+-      width: double.infinity,
+-      margin: const EdgeInsets.only(bottom: 15),
+-      padding: const EdgeInsets.all(18),
+-      decoration: BoxDecoration(
+-        border: Border.all(color: AppColors.border),
+-        borderRadius: BorderRadius.circular(14),
+-      ),
+-      child: Column(
+-        children: [
+-          Row(
+-            children: [
+-              CircleAvatar(
+-                backgroundColor: AppColors.lightGold,
+-                child: Icon(icon, color: AppColors.primaryGold),
+-              ),
+-
+-              const SizedBox(width: 12),
+-
+-              Expanded(
+-                child: Text(
+-                  title,
+-                  style: const TextStyle(
+-                    fontSize: 17,
+-                    fontWeight: FontWeight.bold,
+-                  ),
+-                ),
+-              ),
+-
+-              TextButton.icon(
+-                onPressed: () => provider.goToStep(step),
+-                icon: const Icon(Icons.edit_outlined, size: 17),
+-                label: const Text('Edit'),
+-              ),
+-            ],
+-          ),
+-
+-          const Divider(height: 25),
+-
+-          ...children,
+-        ],
+-      ),
+-    );
+-  }
+-
+-  Widget _row(String label, String value) {
+-    final display = value.trim().isEmpty ? 'Not provided' : value;
+-
+-    return Padding(
+-      padding: const EdgeInsets.symmetric(vertical: 6),
+-      child: Row(
+-        children: [
+-          SizedBox(
+-            width: 180,
+-            child: Text(
+-              label,
+-              style: const TextStyle(
+-                color: AppColors.textSecondary,
+-              ),
+-            ),
+-          ),
+-          Expanded(
+-            child: Text(
+-              display,
+-              style: const TextStyle(
+-                fontWeight: FontWeight.w500,
+-              ),
+-            ),
+-          ),
+-        ],
+-      ),
+-    );
+-  }
+-}
++import 'package:flutter/material.dart';
++import 'package:provider/provider.dart';
++
++import '../../../../core/app_routes.dart';
++import '../../../../core/business_service.dart';
++import '../../../../core/theme/app_colors.dart';
++import '../../../../core/widgets/primary_button.dart';
++import '../../../../features/session/state/owner_session_provider.dart';
++import '../../provider/onboarding_provider.dart';
++
++class ReviewSubmitStep extends StatefulWidget {
++  const ReviewSubmitStep({super.key});
++
++  @override
++  State<ReviewSubmitStep> createState() => _ReviewSubmitStepState();
++}
++
++class _ReviewSubmitStepState extends State<ReviewSubmitStep> {
++  bool accepted = false;
++  bool submitting = false;
++
++ Future<void> _submit() async {
++  final provider = context.read<OnboardingProvider>();
++
++  if (submitting) return;
++  try { provider.data.validateSubmission(); } catch (error) {
++    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.toString())));
++    return;
++  }
++  // 1. Validate selected business services
++  if (!provider.validateBusinessServices()) {
++    ScaffoldMessenger.of(context).showSnackBar(
++      const SnackBar(
++        content: Text(
++          'Please select at least one business service.',
++        ),
++      ),
++    );
++    return;
++  }
++
++  setState(() => submitting = true);
++
++  try {
++    final sessionProvider = context.read<OwnerSessionProvider>();
++
++    // 2. Get or create owner JWT
++    String? token = sessionProvider.token;
++
++
++    if (token == null || token.trim().isEmpty) {
++      // No session yet – register the owner using email + password from Step 1.
++      final email = provider.data.email.trim();
++      final password = provider.data.password;
++
++      if (email.isEmpty || password.isEmpty) {
++        ScaffoldMessenger.of(context).showSnackBar(
++          const SnackBar(
++            content: Text(
++              'Restaurant email and password are required. '
++              'Please go back to Step 1 and fill them in.',
++            ),
++          ),
++        );
++        return;
++      }
++
++      // Split restaurant name as first/last name for owner account.
++      final nameParts = provider.data.restaurantName.trim().split(' ');
++      final firstName = nameParts.isNotEmpty ? nameParts.first : 'Owner';
++      final lastName = nameParts.length > 1
++          ? nameParts.sublist(1).join(' ')
++          : 'Account';
++
++      final session = await sessionProvider.registerOwner(
++        firstName: firstName,
++        lastName: lastName,
++        email: email,
++        password: password,
++        phoneNumber: provider.data.phone.trim().isEmpty
++            ? null
++            : provider.data.phone.trim(),
++      );
++
++      if (!mounted) return;
++
++      if (session == null) {
++        final err = sessionProvider.lastError;
++        ScaffoldMessenger.of(context).showSnackBar(
++          SnackBar(
++            content: Text(
++              err?.toString() ??
++                  'Account registration failed. Please check your email and password.',
++            ),
++          ),
++        );
++        return;
++      }
++
++      token = session.token;
++    }
++
++    // 3. Give JWT to onboarding provider
++    provider.setToken(token);
++
++
++    // 5. Save ALL onboarding steps then submit for verification.
++    //    saveAllAndSubmit() persists location, business info, hours,
++    //    services, policies, team access etc. before calling POST /submit.
++    final submitted = await provider.saveAllAndSubmit();
++
++    if (!mounted) return;
++
++    if (submitted) {
++      await sessionProvider.refreshSession();
++      if (mounted) _showSuccess();
++    } else {
++      ScaffoldMessenger.of(context).showSnackBar(
++        SnackBar(
++          content: Text(
++            provider.errorMessage ??
++                'Submission failed. Please ensure all required fields are completed.',
++          ),
++          duration: const Duration(seconds: 5),
++        ),
++      );
++    }
++  } catch (error) {
++    if (!mounted) return;
++
++    ScaffoldMessenger.of(context).showSnackBar(
++      SnackBar(
++        content: Text(
++          'Restaurant submission failed: $error',
++        ),
++      ),
++    );
++  } finally {
++    if (mounted) {
++      setState(() => submitting = false);
++    }
++  }
++}
++
++  void _showSuccess() {
++    showDialog(
++      context: context,
++      barrierDismissible: false,
++      builder: (dialogContext) {
++        return AlertDialog(
++          content: SizedBox(
++            width: 430,
++            child: Column(
++              mainAxisSize: MainAxisSize.min,
++              children: [
++                const CircleAvatar(
++                  radius: 42,
++                  backgroundColor: Color(0xFFEAF7EC),
++                  child: Icon(
++                    Icons.check_circle,
++                    size: 55,
++                    color: Colors.green,
++                  ),
++                ),
++
++                const SizedBox(height: 20),
++
++                const Text(
++                  'Restaurant Submitted!',
++                  style: TextStyle(
++                    fontSize: 23,
++                    fontWeight: FontWeight.bold,
++                  ),
++                ),
++
++                const SizedBox(height: 10),
++
++                const Text(
++                  'Your restaurant is under review. Our team will verify your information and notify you once your restaurant is approved.',
++                  textAlign: TextAlign.center,
++                  style: TextStyle(
++                    color: AppColors.textSecondary,
++                    height: 1.5,
++                  ),
++                ),
++
++                const SizedBox(height: 20),
++
++                Container(
++                  padding: const EdgeInsets.symmetric(
++                    horizontal: 18,
++                    vertical: 10,
++                  ),
++                  decoration: BoxDecoration(
++                    color: const Color(0xFFFFF4CC),
++                    borderRadius: BorderRadius.circular(25),
++                  ),
++                  child: const Text(
++                    '● Verification Pending',
++                    style: TextStyle(
++                      color: Color(0xFFB17A00),
++                      fontWeight: FontWeight.w600,
++                    ),
++                  ),
++                ),
++
++                const SizedBox(height: 25),
++
++                SizedBox(
++                  width: double.infinity,
++                  child: ElevatedButton(
++                    onPressed: () {
++                      Navigator.pop(dialogContext);
++                      Navigator.of(context).pushNamedAndRemoveUntil(
++                        AppRoutes.welcome,
++                        (route) => false,
++                      );
++                    },
++                    child: const Text('DONE'),
++                  ),
++                ),
++              ],
++            ),
++          ),
++        );
++      },
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final provider = context.watch<OnboardingProvider>();
++    final data = provider.data;
++
++    final totalMenuItems = data.menuCategories.fold<int>(
++      0,
++      (total, category) => total + category.items.length,
++    );
++
++    return Column(
++      crossAxisAlignment: CrossAxisAlignment.start,
++      children: [
++        const Text(
++          'Step 12 of 12',
++          style: TextStyle(
++            color: AppColors.primaryGold,
++            fontWeight: FontWeight.bold,
++          ),
++        ),
++
++        const SizedBox(height: 7),
++
++        const Text(
++          'Review your restaurant',
++          style: TextStyle(
++            fontSize: 24,
++            fontWeight: FontWeight.bold,
++          ),
++        ),
++
++        const SizedBox(height: 5),
++
++        const Text(
++          'Check your information before submitting it for verification.',
++          style: TextStyle(color: AppColors.textSecondary),
++        ),
++
++        const SizedBox(height: 25),
++
++        _section(
++          icon: Icons.storefront_outlined,
++          title: 'Restaurant',
++          step: 0,
++          provider: provider,
++          children: [
++            _row('Name', data.restaurantName),
++            _row('Restaurant Type', data.restaurantType),
++            _row('Cuisine', data.cuisineType),
++            _row('Phone', data.phone),
++            _row('Email', data.email),
++          ],
++        ),
++
++        _section(
++          icon: Icons.business_center_outlined,
++          title: 'Business Services',
++          step: 0,
++          provider: provider,
++          children: BusinessService.values
++              .map(
++                (service) => _row(
++                  service.label,
++                  data.selectedServices.contains(service)
++                      ? 'Enabled'
++                      : 'Not enabled',
++                ),
++              )
++              .toList(),
++        ),
++
++        _section(
++          icon: Icons.location_on_outlined,
++          title: 'Location',
++          step: 1,
++          provider: provider,
++          children: [
++            _row('Address', data.addressLine1),
++            _row('City', data.city),
++            _row('State', data.state),
++            _row('Postal Code', data.postalCode),
++          ],
++        ),
++
++        _section(
++          icon: Icons.business_outlined,
++          title: 'Business Information',
++          step: 2,
++          provider: provider,
++          children: [
++            _row('Legal Name', data.businessName),
++            _row('GST Number', data.gstNumber),
++            _row('PAN Number', data.panNumber),
++            _row('FSSAI', data.fssaiNumber),
++          ],
++        ),
++
++        _section(
++          icon: Icons.schedule,
++          title: 'Operations',
++          step: 3,
++          provider: provider,
++          children: [
++            _row(
++              'Open Days',
++              '${data.operatingHours.values.where((e) => e.isOpen).length} days/week',
++            ),
++            _row('Tables', '${data.tables.length}'),
++            _row(
++              'Reservation Duration',
++              '${data.reservationDuration} minutes',
++            ),
++            _row(
++              'Takeaway',
++              data.selectedServices.contains(BusinessService.takeaway)
++                  ? 'Enabled'
++                  : 'Not enabled',
++            ),
++          ],
++        ),
++
++        _section(
++          icon: Icons.restaurant_menu,
++          title: 'Menu',
++          step: 7,
++          provider: provider,
++          children: [
++            _row(
++              'Categories',
++              '${data.menuCategories.length}',
++            ),
++            _row('Menu Items', '$totalMenuItems'),
++          ],
++        ),
++
++        _section(
++          icon: Icons.account_balance_outlined,
++          title: 'Payment',
++          step: 8,
++          provider: provider,
++          children: [
++            _row('Bank', data.bankName),
++            _row('Account Holder', data.accountHolderName),
++            _row('IFSC', data.ifscCode),
++            _row('Payout', data.payoutSchedule),
++          ],
++        ),
++
++        _section(
++          icon: Icons.groups_outlined,
++          title: 'Team',
++          step: 10,
++          provider: provider,
++          children: [
++            _row(
++              'Team Members',
++              '${data.staff.length}',
++            ),
++          ],
++        ),
++
++        const SizedBox(height: 10),
++
++        Container(
++          decoration: BoxDecoration(
++            color: AppColors.lightGold,
++            borderRadius: BorderRadius.circular(13),
++            border: Border.all(
++              color: AppColors.primaryGold.withValues(alpha: .4),
++            ),
++          ),
++          child: Material(
++            color: Colors.transparent,
++            child: Padding(
++              padding: const EdgeInsets.all(18),
++              child: CheckboxListTile(
++                contentPadding: EdgeInsets.zero,
++                activeColor: AppColors.primaryGold,
++                value: accepted,
++                title: const Text(
++                  'I confirm that the information provided is correct.',
++                  style: TextStyle(fontWeight: FontWeight.w600),
++                ),
++                subtitle: const Text(
++                  'I agree to DiniBee Restaurant Partner terms, policies and verification requirements.',
++                ),
++                onChanged: (value) {
++                  setState(() => accepted = value ?? false);
++                },
++              ),
++            ),
++          ),
++        ),
++
++        const SizedBox(height: 25),
++
++        PrimaryButton(
++          text: submitting
++              ? 'SUBMITTING...'
++              : 'SUBMIT FOR VERIFICATION',
++          loading: submitting,
++          trailingIcon: Icons.verified_outlined,
++          onPressed: accepted && !submitting ? _submit : null,
++        ),
++      ],
++    );
++  }
++
++  Widget _section({
++    required IconData icon,
++    required String title,
++    required int step,
++    required OnboardingProvider provider,
++    required List<Widget> children,
++  }) {
++    return Container(
++      width: double.infinity,
++      margin: const EdgeInsets.only(bottom: 15),
++      padding: const EdgeInsets.all(18),
++      decoration: BoxDecoration(
++        border: Border.all(color: AppColors.border),
++        borderRadius: BorderRadius.circular(14),
++      ),
++      child: Column(
++        children: [
++          Row(
++            children: [
++              CircleAvatar(
++                backgroundColor: AppColors.lightGold,
++                child: Icon(icon, color: AppColors.primaryGold),
++              ),
++
++              const SizedBox(width: 12),
++
++              Expanded(
++                child: Text(
++                  title,
++                  style: const TextStyle(
++                    fontSize: 17,
++                    fontWeight: FontWeight.bold,
++                  ),
++                ),
++              ),
++
++              TextButton.icon(
++                onPressed: () => provider.goToStep(step),
++                icon: const Icon(Icons.edit_outlined, size: 17),
++                label: const Text('Edit'),
++              ),
++            ],
++          ),
++
++          const Divider(height: 25),
++
++          ...children,
++        ],
++      ),
++    );
++  }
++
++  Widget _row(String label, String value) {
++    final display = value.trim().isEmpty ? 'Not provided' : value;
++
++    return Padding(
++      padding: const EdgeInsets.symmetric(vertical: 6),
++      child: Row(
++        children: [
++          SizedBox(
++            width: 180,
++            child: Text(
++              label,
++              style: const TextStyle(
++                color: AppColors.textSecondary,
++              ),
++            ),
++          ),
++          Expanded(
++            child: Text(
++              display,
++              style: const TextStyle(
++                fontWeight: FontWeight.w500,
++              ),
++            ),
++          ),
++        ],
++      ),
++    );
++  }
++}
+--- a/lib/features/onboarding/provider/onboarding_provider.dart
++++ b/lib/features/onboarding/provider/onboarding_provider.dart
+@@ -164,6 +164,12 @@
+           int.tryParse(rawVersion.toString());
+     }
+ 
++    if (id == null || id.isEmpty || backendVersion == null || backendVersion < 0 || rawApprovalStatus == null) {
++      throw StateError('Backend response is missing restaurant ID, version or status.');
++    }
++    if (hasRestaurant && id != data.restaurantId) {
++      throw StateError('Backend returned a different restaurant.');
++    }
+     data.updateBackendState(
+       restaurantId: id,
+       version: backendVersion,
+@@ -196,6 +202,7 @@
+   // ============================================================
+ 
+   void nextStep() {
++    if (isLoading) return;
+     if (_currentStep < totalSteps - 1) {
+       _currentStep++;
+       notifyListeners();
+@@ -203,6 +210,7 @@
+   }
+ 
+   void previousStep() {
++    if (isLoading) return;
+     if (_currentStep > 0) {
+       _currentStep--;
+       notifyListeners();
+@@ -210,6 +218,7 @@
+   }
+ 
+   void goToStep(int index) {
++    if (isLoading) return;
+     if (index >= 0 && index < totalSteps) {
+       _currentStep = index;
+       notifyListeners();
+@@ -888,6 +897,8 @@
+   // ============================================================
+ 
+   Future<bool> saveAllAndSubmit() async {
++    if (isLoading) return false;
++    try { data.validateSubmission(); } catch (e) { _setError(e); return false; }
+     if (!validateBusinessServices()) {
+       return false;
+     }
+@@ -903,6 +914,10 @@
+       // Ensure restaurant exists
+       // ----------------------------------------------------------
+ 
++      if (!hasRestaurant) {
++        final existing = await _api.findExistingRestaurant(token: token);
++        if (existing != null) _updateBackendState(existing);
++      }
+       if (!hasRestaurant) {
+         final createResponse =
+             await _api.createRestaurant(
+@@ -1150,6 +1165,22 @@
+         ),
+       );
+ 
++      await runStep('Complete onboarding form', () => _api.saveForm(
++        restaurantId, data.toFormRequest(), token: token));
++      for (final entry in data.uploads.entries.toList()) {
++        final number = switch (entry.key) {
++          'BUSINESS_REGISTRATION' => data.registrationNumber.trim(),
++          'FSSAI' => data.fssaiNumber.trim(),
++          'GST' => data.gstNumber.trim().toUpperCase(),
++          'PAN' => data.panNumber.trim().toUpperCase(),
++          _ => entry.key,
++        };
++        await runStep('${entry.key} upload', () => _api.upload(restaurantId,
++          entry.key, number, data.requireVersion(), entry.value, token: token));
++        // Remove only acknowledged uploads; retries cannot duplicate completed files.
++        data.uploads.remove(entry.key);
++      }
++
+       // ==========================================================
+       // FINAL SUBMIT
+       // ==========================================================
+@@ -1169,8 +1200,10 @@
+         ),
+       );
+ 
+-      _lastSubmissionPayload =
+-          data.toOnboardingRequest();
++      if (data.approvalStatus != 'SUBMITTED') {
++        throw StateError('The backend has not confirmed submission. Please retry.');
++      }
++      _lastSubmissionPayload = data.toOnboardingRequest();
+ 
+       debugPrint(
+         'Restaurant submitted successfully. '
+--- /dev/null
++++ b/test/onboarding_persistence_test.dart
+@@ -0,0 +1,108 @@
++import 'dart:convert';
++import 'dart:typed_data';
++import 'package:dio/dio.dart';
++import 'package:flutter_test/flutter_test.dart';
++import 'package:restaurant_owner_app/core/business_service.dart';
++import 'package:restaurant_owner_app/features/onboarding/models/restaurant_onboarding_model.dart';
++import 'package:restaurant_owner_app/features/onboarding/provider/onboarding_provider.dart';
++
++class RecordingBackend implements HttpClientAdapter {
++  final calls = <RequestOptions>[];
++  final String? failAt;
++  final bool confirmSubmission;
++  int version = 0;
++  bool existingDraft;
++  RecordingBackend({this.failAt, this.confirmSubmission = true, this.existingDraft = false});
++  @override
++  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? stream, Future<void>? cancelFuture) async {
++    calls.add(options);
++    if (options.method == 'GET' && options.uri.path.endsWith('/restaurants')) {
++      return ResponseBody.fromString(jsonEncode({'data': {'content': existingDraft ? [{'id': 'restaurant-id', 'approvalStatus': 'DRAFT'}] : [], 'totalElements': existingDraft ? 1 : 0}}), 200,
++        headers: {Headers.contentTypeHeader: [Headers.jsonContentType]});
++    }
++    if (failAt != null && options.uri.path.endsWith(failAt!)) {
++      return ResponseBody.fromString(jsonEncode({'message': 'Invalid information', 'errors': [{'field': 'city', 'message': 'required'}]}), 400,
++        headers: {Headers.contentTypeHeader: [Headers.jsonContentType]});
++    }
++    if (options.method == 'PUT' || options.uri.path.endsWith('/submit')) {
++      expect((options.data as Map)['version'], version, reason: 'Every save must use the last acknowledged version');
++    }
++    if (options.method != 'GET') version++;
++    return ResponseBody.fromString(jsonEncode({'data': {'id': 'restaurant-id', 'version': version,
++      'approvalStatus': options.uri.path.endsWith('/submit') && confirmSubmission ? 'SUBMITTED' : 'DRAFT'}}),
++      options.method == 'POST' && options.uri.path.endsWith('/restaurants') ? 201 : 200,
++      headers: {Headers.contentTypeHeader: [Headers.jsonContentType]});
++  }
++  @override
++  void close({bool force = false}) {}
++}
++
++OnboardingProvider filled(RecordingBackend backend) {
++  final p = OnboardingProvider(dio: Dio()..httpClientAdapter = backend, baseUrl: 'https://example.test/api/v1');
++  p.setToken('test-owner-token');
++  final d = p.data;
++  d.restaurantName = 'Test Kitchen'; d.description = 'Fresh meals'; d.restaurantType = 'Restaurant';
++  d.email = 'owner@example.test'; d.phone = '+919876543210';
++  d.addressLine1 = '10 Test Street'; d.city = 'Chennai'; d.state = 'Tamil Nadu';
++  d.postalCode = '600001'; d.country = 'India'; d.latitude = 13.0827; d.longitude = 80.2707;
++  d.businessName = 'Test Hospitality'; d.registrationNumber = 'REG-123'; d.fssaiNumber = '12345678901234';
++  d.panNumber = 'ABCDE1234F'; d.website = 'https://example.test'; d.cuisineType = 'South Indian';
++  d.landmark = 'Near station'; d.selectedServices = {BusinessService.restaurant};
++  d.tables = [RestaurantTableModel(tableNumber: 'A1', capacity: 4, location: 'Ground floor')];
++  d.menuCategories = [MenuCategoryModel(name: 'Mains', items: [MenuItemModel(name: 'Dosa', price: 95)])];
++  d.staff = [StaffMemberModel(name: 'Test Manager', email: 'staff@example.test', phone: '12345678', permissions: ['View Bookings'])];
++  d.accountHolderName = 'Test Owner'; d.bankName = 'Test Bank'; d.accountNumber = '123456789012';
++  d.ifscCode = 'SBIN0001234'; d.cancellationPolicy = 'Cancel before arrival'; d.refundPolicy = 'Refund after review';
++  d.packagingCharge = 12.5; d.pickupInstructions = 'Use side entrance';
++  return p;
++}
++
++void main() {
++  test('coordinates are not fabricated and fail before any network write', () async {
++    final backend = RecordingBackend(); final p = filled(backend); p.data.latitude = null;
++    expect(await p.saveAllAndSubmit(), isFalse); expect(backend.calls, isEmpty);
++    expect(RestaurantOnboardingModel().latitude, isNull);
++  });
++  test('full submission carries every section, correct enums and current versions', () async {
++    final backend = RecordingBackend(); final p = filled(backend);
++    expect(await p.saveAllAndSubmit(), isTrue);
++    final calls = backend.calls;
++    Map body(String suffix) => calls.firstWhere((c) => c.uri.path.endsWith(suffix)).data as Map;
++    expect(body('/location')['city'], 'Chennai');
++    expect(body('/business-info')['businessRegistrationNumber'], 'REG-123');
++    expect(body('/menu-setup')['mode'], 'CREATE_IN_MENU_MODULE');
++    expect(body('/team-access')['mode'], 'DRAFT_TEAM');
++    expect(body('/team-access')['members'][0]['role'], 'RESTAURANT_MANAGER');
++    final form = body('/onboarding-form')['form'] as Map;
++    expect(form['businessName'], 'Test Hospitality'); expect(form['panNumber'], 'ABCDE1234F');
++    expect(form['tables'][0]['tableNumber'], 'A1'); expect(form['menuCategories'][0]['items'][0]['name'], 'Dosa');
++    expect(form['staff'][0]['phone'], '12345678'); expect(form['packagingCharge'], 12.5);
++    expect(form.containsKey('accountNumber'), isFalse); expect(form.containsKey('password'), isFalse);
++    expect(calls.last.uri.path, endsWith('/submit')); expect(p.approvalStatus, 'SUBMITTED');
++  });
++  test('failed location keeps draft and reports field errors without final submit', () async {
++    final backend = RecordingBackend(failAt: '/location'); final p = filled(backend);
++    expect(await p.saveAllAndSubmit(), isFalse);
++    expect(backend.calls.any((c) => c.uri.path.endsWith('/submit')), isFalse);
++    expect(p.approvalStatus, 'DRAFT'); expect(p.errorMessage, contains('city'));
++    expect(p.isSubmitting, isFalse);
++  });
++  test('existing draft is reused rather than creating another restaurant', () async {
++    final backend = RecordingBackend(existingDraft: true); final p = filled(backend);
++    expect(await p.saveAllAndSubmit(), isTrue);
++    expect(backend.calls.where((c) => c.method == 'POST' && c.uri.path.endsWith('/restaurants')), isEmpty);
++  });
++  test('a 200 response without SUBMITTED is not success', () async {
++    final backend = RecordingBackend(confirmSubmission: false); final p = filled(backend);
++    expect(await p.saveAllAndSubmit(), isFalse); expect(p.errorMessage, contains('not confirmed'));
++  });
++  test('team roles and overnight hours match the backend', () {
++    for (final role in ['Receptionist', 'Waiter', 'Kitchen Staff', 'Accountant']) {
++      expect(RestaurantOnboardingModel.normalizeTeamRole(role), 'RESTAURANT_STAFF');
++    }
++    final p = filled(RecordingBackend()); p.data.version = 0;
++    final monday = p.data.operatingHours.values.first;
++    monday.openingTime = '08:00 PM'; monday.closingTime = '02:00 AM';
++    expect((p.data.toOperatingHoursRequest()['hours'] as List).first['closesNextDay'], isTrue);
++  });
++}

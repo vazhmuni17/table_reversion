@@ -1,0 +1,45 @@
+abstract final class AppRoutes {
+  static const welcome = '/welcome';
+  static const login = '/login';
+  static const onboarding = '/onboarding';
+  static const accountStatus = '/account-status';
+  static const dashboard = '/dashboard';
+  static const diniTicket = '/diniticket';
+  static const diniTicketOrders = '/diniticket/orders';
+  static const diniTicketLiveQueue = '/diniticket/live-queue';
+  static const diniTicketMenu = '/diniticket/menu';
+  static const diniTicketSettings = '/diniticket/settings';
+  static const diniTicketHistory = '/diniticket/history';
+  static const tables = '/tables';
+  static const foodOrders = '/food-orders';
+  static const takeaway = '/takeaway';
+  static const onTheWay = '/takeaway/on-the-way';
+  static const reservations = '/reservations';
+  static const corporateBookings = '/corporate-bookings';
+  static const menu = '/menu';
+  static const addMenuItem = '/menu/add';
+  static const menuCategories = '/menu/categories';
+  static const settings = '/settings';
+  static const profile = '/profile';
+  static const editRestaurant = '/restaurant/edit';
+  static const analytics = '/analytics';
+  static const earnings = '/earnings';
+  static const taxes = '/taxes';
+  static const customers = '/customers';
+  static const payments = '/payments';
+  static const invoices = '/invoices';
+  static const notifications = '/notifications';
+
+  // Support & Help Ticket Routes
+  static const helpSupport = '/help-support';
+  static const raiseIssueCategory = '/support/raise-category';
+  static const raiseIssueForm = '/support/raise-form';
+  static const raiseIssueReview = '/support/raise-review';
+  static const issueSubmitted = '/support/submitted';
+  static const mySupportTickets = '/support/tickets';
+  static const ticketDetails = '/support/ticket-details';
+  static const liveChatSupport = '/support/live-chat';
+  static const emailSupport = '/support/email';
+  static const connectingToSupport = '/support/connecting';
+  static const supportChatClosed = '/support/closed';
+}

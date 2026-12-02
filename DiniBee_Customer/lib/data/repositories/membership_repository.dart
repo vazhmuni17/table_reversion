@@ -1,0 +1,15 @@
+import 'package:dio/dio.dart';
+import '../../core/api_client.dart';
+class MembershipPlan {final String id,name,description,billingPeriod;final double price;final List<String> benefits;const MembershipPlan({required this.id,required this.name,required this.description,required this.price,required this.billingPeriod,required this.benefits});factory MembershipPlan.fromJson(Map<String,dynamic> j)=>MembershipPlan(id:'${j['id']??''}',name:'${j['name']??''}',description:'${j['description']??''}',price:(j['price'] as num?)?.toDouble()??double.tryParse('${j['price']}')??0,billingPeriod:'${j['billingPeriod']??''}',benefits:(j['benefits'] as List? ?? const []).map((e)=>'$e').toList());}
+class MembershipCheckout {final String id,planId,planName,status,gatewayOrderId,publicKey,currency;final double amount;const MembershipCheckout({required this.id,required this.planId,required this.planName,required this.amount,required this.status,required this.gatewayOrderId,required this.publicKey,required this.currency});factory MembershipCheckout.fromJson(Map<String,dynamic> j)=>MembershipCheckout(id:'${j['id']??''}',planId:'${j['planId']??''}',planName:'${j['planName']??''}',amount:(j['amount'] as num?)?.toDouble()??double.tryParse('${j['amount']}')??0,status:'${j['status']??''}',gatewayOrderId:'${j['gatewayOrderId']??''}',publicKey:'${j['publicKey']??''}',currency:'${j['currency']??'INR'}');}
+
+class MembershipStatus {
+  final String id, planId, planName, status;
+  final DateTime? startsAt, endsAt;
+  const MembershipStatus({required this.id,required this.planId,required this.planName,required this.status,this.startsAt,this.endsAt});
+  bool get active => status.toUpperCase() == 'ACTIVE' && (endsAt == null || endsAt!.isAfter(DateTime.now()));
+  factory MembershipStatus.fromJson(Map<String,dynamic> j)=>MembershipStatus(
+    id:'${j['id']??''}',planId:'${j['planId']??''}',planName:'${j['planName']??''}',status:'${j['status']??''}',
+    startsAt:DateTime.tryParse('${j['startsAt']??''}'),endsAt:DateTime.tryParse('${j['endsAt']??''}'));
+}
+class MembershipRepository {final Dio _dio=ApiClient().dio;dynamic _data(Response r)=>r.data is Map?(r.data['data']??r.data):r.data;Future<List<MembershipPlan>> plans()async{final r=await _dio.get('/membership-plans');final d=_data(r);if(d is! List)return [];return d.map((e)=>MembershipPlan.fromJson(Map<String,dynamic>.from(e))).toList();}Future<MembershipCheckout> startCheckout(String planId)async{final r=await _dio.post('/customer/membership-subscriptions',data:{'planId':planId});return MembershipCheckout.fromJson(Map<String,dynamic>.from(_data(r)));}Future<void> verifyCheckout({required String checkoutId,required String gatewayPaymentId,required String signature})async{await _dio.post('/customer/membership-subscriptions/checkout/$checkoutId/verify',data:{'gatewayPaymentId':gatewayPaymentId,'signature':signature});}Future<MembershipStatus> current()async{final r=await _dio.get('/customer/membership-subscriptions/current');final d=_data(r);if(d is! Map)throw StateError('Invalid membership response');return MembershipStatus.fromJson(Map<String,dynamic>.from(d));}}
