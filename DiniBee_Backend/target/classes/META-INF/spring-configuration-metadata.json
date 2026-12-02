@@ -1,0 +1,61 @@
+{
+  "groups": [
+    {
+      "name": "app.auth",
+      "type": "com.bookeat.config.AuthProperties",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "app.auth.access-ttl",
+      "type": "java.time.Duration",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    },
+    {
+      "name": "app.auth.audience",
+      "type": "java.lang.String",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    },
+    {
+      "name": "app.auth.issuer",
+      "type": "java.lang.String",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    },
+    {
+      "name": "app.auth.jwt-secret",
+      "type": "java.lang.String",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    },
+    {
+      "name": "app.auth.max-challenge-attempts",
+      "type": "java.lang.Integer",
+      "sourceType": "com.bookeat.config.AuthProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "app.auth.otp-ttl",
+      "type": "java.time.Duration",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    },
+    {
+      "name": "app.auth.refresh-ttl",
+      "type": "java.time.Duration",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    },
+    {
+      "name": "app.auth.reset-ttl",
+      "type": "java.time.Duration",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    },
+    {
+      "name": "app.auth.token-pepper",
+      "type": "java.lang.String",
+      "sourceType": "com.bookeat.config.AuthProperties"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}
